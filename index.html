@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy Cottage Build</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: photo-led build sheet; hero photo, gallery, footprint, shopping, templates, Saturday, Sunday, changes */
+:root{
+  --bg:#F4F6F9; --fg:#2A1E17; --muted:#6B5D54; --card:#FFFFFF; --line:#E3DCD6;
+  --accent:#C8243A; --ginger:#A8622E; --pine:#2E7D55; --gold:#E8A317;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#13110F; --fg:#F3EDE7; --muted:#B5A79C; --card:#1E1A17; --line:#3A322C;
+  --accent:#F0566A; --ginger:#D98A4E; --pine:#5CC28F; --gold:#F2B94A; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#13110F; --fg:#F3EDE7; --muted:#B5A79C; --card:#1E1A17; --line:#3A322C;
+  --accent:#F0566A; --ginger:#D98A4E; --pine:#5CC28F; --gold:#F2B94A; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);font-weight:800}
+h2{font-size:1.75rem;font-weight:800;margin-bottom:6px}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);max-width:64ch}
+section{display:grid;gap:16px;padding-top:48px}
+figure{margin:0}
+.photo{border-radius:18px;overflow:hidden;background:var(--card);position:relative}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,14,10,.72);color:#fff;font-weight:800;font-size:.82rem;padding:4px 10px;border-radius:999px}
+.toggle{display:flex;gap:8px}
+.toggle button{font:800 .9rem var(--body);border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact b{display:block;font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.fact span{font-size:.82rem;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px;margin:0;padding:0;list-style:none}
+.feat li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.feat .dot{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.feat strong{display:block}
+.feat small{color:var(--muted);font-size:.9rem}
+nav.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
+nav.chips a{font-weight:800;font-size:.9rem;text-decoration:none;color:var(--fg);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+nav.chips a:hover,nav.chips a:focus-visible{border-color:var(--accent);outline:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;min-width:0;align-content:start}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:8px;cursor:pointer;align-items:start}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--pine)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.check em{font-style:normal;color:var(--muted);font-size:.88rem}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.scroll svg{display:block;width:100%;height:auto}
+.templ svg{min-width:660px}
+.dim{fill:var(--fg);font:700 12px var(--body)}
+.dimsub{fill:var(--muted);font:600 11px var(--body)}
+.lbl{fill:var(--fg);font:800 13px var(--display)}
+.piece{fill:var(--ginger);fill-opacity:.22;stroke:var(--ginger);stroke-width:2}
+.piece2{fill:var(--pine);fill-opacity:.18;stroke:var(--pine);stroke-width:2}
+.porchc{fill:var(--gold);fill-opacity:.22;stroke:var(--gold);stroke-width:2}
+.hole{fill:var(--card);stroke:var(--ginger);stroke-width:1.5;stroke-dasharray:3 2}
+.yard{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.day{display:grid;gap:12px}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.dayhead .total{font-weight:800;color:var(--pine)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:44px 1fr;gap:12px}
+.num{width:44px;height:44px;border-radius:12px;background:var(--ginger);color:#fff;font:800 1.3rem var(--display);display:grid;place-items:center}
+.step-body{display:grid;gap:8px;min-width:0}
+.step-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.time{font-size:.85rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.who{font-size:.78rem;font-weight:800;color:var(--pine);border:1.5px solid var(--pine);border-radius:999px;padding:0 8px}
+.step ol,.step ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.step .photo{border-radius:12px}
+.tip{border-left:4px solid var(--gold);padding:6px 10px;background:color-mix(in srgb, var(--gold) 12%, transparent);border-radius:0 8px 8px 0;font-size:.94rem}
+.recipe{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.95rem}
+.recipe dt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.recipe dd{margin:0}
+.order{counter-reset:o;list-style:none;padding:0 !important}
+.order li{counter-increment:o;display:grid;grid-template-columns:26px 1fr;gap:8px}
+.order li::before{content:counter(o);width:22px;height:22px;border-radius:50%;background:var(--pine);color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:2px}
+.changes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.change{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px;align-content:start}
+.change .tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--pine)}
+.change .tag.plus{color:var(--accent)}
+footer{padding-top:40px;color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+@media (max-width:640px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .feat,.cols,.changes,.gallery{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr}
+  .num{width:38px;height:38px;font-size:1.1rem}
+}
+.mtab{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}.mtab th,.mtab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.mtab th{font-family:var(--display);font-size:.95rem}.mtab td:first-child{font-weight:800;white-space:nowrap}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header style="display:grid;gap:10px">
+  <span class="eyebrow">Weekend build · Saturday + Sunday · about 11 hours · 1.5× size</span>
+  <h1>The Candy Cottage</h1>
+  <p class="lede">An L-shaped Victorian gingerbread cottage with a front wing, a covered porch, glowing stained-glass candy windows, a shingled roof dripping with icicles, and a snowy yard with a candy-cane fence and sugar-cone trees. Bake on Saturday, build and decorate on Sunday.</p>
+</header>
+
+<nav class="chips" aria-label="Sections">
+  <a href="#finished">Finished house</a><a href="#footprint">Footprint</a><a href="#shop">Shopping</a><a href="#templates">Templates</a><a href="#saturday">Saturday</a><a href="#sunday">Sunday</a><a href="#changes">Change it?</a>
+</nav>
+
+<!-- FINISHED -->
+<section id="finished">
+  <div class="toggle" role="group" aria-label="Lighting">
+    <button type="button" id="btnDay" aria-pressed="true">Daytime</button>
+    <button type="button" id="btnNight" aria-pressed="false">Lights out</button>
+  </div>
+  <figure class="photo">
+    <img id="heroImg" src="img/hero.jpg" alt="The finished L-shaped gingerbread cottage with porch, stained-glass windows, shingled roof, icicles, trees and candy-cane fence" width="1264" height="848">
+    <figcaption id="heroCap">The finished cottage</figcaption>
+  </figure>
+
+  <div class="facts">
+    <div class="fact"><b>16½ × 13½"</b><span>L-shaped footprint</span></div>
+    <div class="fact"><b>18"</b><span>tall to the chimney top</span></div>
+    <div class="fact"><b>16</b><span>gingerbread pieces</span></div>
+    <div class="fact"><b>26 × 26"</b><span>board, so it can move</span></div>
+  </div>
+
+  <div class="scroll">
+    <svg viewBox="0 0 696 330" aria-label="Front view to scale: original 12 inch tall house next to the new 18 inch tall house, each with a pop can for size">
+      <rect x="20" y="280" width="252" height="9" rx="2" fill="var(--muted)" opacity=".5"/>
+      <rect x="312" y="280" width="364" height="9" rx="2" fill="var(--muted)" opacity=".5"/>
+      <rect class="piece" x="69" y="210" width="154" height="70"/><polygon class="piece" points="63,210 229,210 203,168 89,168" fill-opacity=".85"/><rect class="piece" x="99" y="112" width="21" height="78"/><rect x="97" y="237" width="21" height="43" fill="var(--accent)" opacity=".8"/>
+      <rect class="piece" x="378" y="175" width="231" height="105"/><polygon class="piece" points="372,175 615,175 579,112 408,112" fill-opacity=".85"/><rect class="piece" x="423" y="28" width="32" height="117"/><rect x="420" y="215" width="32" height="65" fill="var(--accent)" opacity=".8"/>
+      <rect x="232" y="213" width="36" height="67" rx="5" fill="var(--pine)" opacity=".8"/><text class="dimsub" x="250" y="205" text-anchor="middle">pop can</text>
+      <rect x="630" y="213" width="36" height="67" rx="5" fill="var(--pine)" opacity=".8"/><text class="dimsub" x="648" y="205" text-anchor="middle">pop can</text>
+      <text class="lbl" x="146" y="308" text-anchor="middle">BEFORE: 11" wide, 12" tall</text>
+      <text class="dimsub" x="146" y="324" text-anchor="middle">18" board</text>
+      <text class="lbl" x="494" y="308" text-anchor="middle">NOW (1.5×): 16½" wide, 18" tall</text>
+      <text class="dimsub" x="494" y="324" text-anchor="middle">26" board, wider than a 13 × 18 cookie sheet is long</text>
+    </svg>
+  </div>
+  <p class="lede" style="font-size:.92rem"><b>Same design, just bigger.</b> A photo can't show size, so the render above looks the same. This drawing is to scale: the new house has more than twice the footprint, and it's about 3¾ pop cans tall.</p>
+
+  <div class="gallery">
+    <figure class="photo"><img src="img/porch.jpg" alt="Close-up of the porch with pretzel posts, wreath door and gumdrop path" width="928" height="928"><figcaption>Porch + front door</figcaption></figure>
+    <figure class="photo" id="winFig"><img src="img/windows.jpg" alt="Close-up of stained-glass candy windows with piped frames and shutters" width="928" height="928"><figcaption>Stained-glass windows</figcaption></figure>
+  </div>
+
+  <div class="box">
+    <h3>What makes it Pinterest-worthy</h3>
+    <ul class="feat">
+      <li><span class="dot">1</span><div><strong>L-shaped house</strong><small>A long main house with a front-facing wing on the right, so the roofline has two gables and a valley.</small></div></li>
+      <li><span class="dot">2</span><div><strong>Covered porch</strong><small>Tucked into the corner of the L, with pretzel-rod posts, its own little shingled roof and a wreath on the door.</small></div></li>
+      <li><span class="dot">3</span><div><strong>Stained glass that glows</strong><small>Melted Jolly Rancher windows in 4 colours, with a battery tea light inside so they glow in the dark.</small></div></li>
+      <li><span class="dot">4</span><div><strong>Round attic windows</strong><small>A stained-glass circle in every gable peak.</small></div></li>
+      <li><span class="dot">5</span><div><strong>Shingles, icicles, lights</strong><small>Cereal shingles under icing snow, long icicles on every edge, and a string of Smarties lights.</small></div></li>
+      <li><span class="dot">6</span><div><strong>The yard</strong><small>Gumdrop path, candy-cane fence, 5 sugar-cone trees with sprinkle ornaments.</small></div></li>
+    </ul>
+  </div>
+  <p class="lede" style="font-size:.88rem">Photos are realistic renders of this exact plan, made so you can see it before you build. Yours will be handmade and a little different, which is the fun part.</p>
+</section>
+
+<!-- FOOTPRINT -->
+<section id="footprint">
+  <div><span class="eyebrow">Bird's-eye view</span><h2>The footprint</h2><p class="lede">Looking down on the board. The main house runs across the back, the wing sticks out 4½" toward you on the right, and the porch fills the front-left corner of the L.</p></div>
+  <div class="scroll">
+    <svg viewBox="0 0 420 400" aria-label="Top-down footprint on an 18 inch board">
+      <rect class="yard" x="10" y="10" width="360" height="360" rx="6"/>
+      <text class="dimsub" x="190" y="390" text-anchor="middle">26" board (drawn to scale)</text>
+      <!-- main: 11 x 6, placed 3.5" from left, 1" from back -->
+      <rect class="piece" x="80" y="30" width="220" height="120"/>
+      <text class="lbl" x="190" y="85" text-anchor="middle">MAIN HOUSE</text>
+      <text class="dimsub" x="190" y="102" text-anchor="middle">16½ × 9"</text>
+      <!-- wing: 5 wide x 3 deep, right side -->
+      <rect class="piece2" x="200" y="150" width="100" height="60"/>
+      <text class="lbl" x="250" y="178" text-anchor="middle">WING</text>
+      <text class="dimsub" x="250" y="194" text-anchor="middle">7½ × 4½"</text>
+      <!-- porch: 3.5 x 2 -->
+      <rect class="porchc" x="105" y="150" width="70" height="40"/>
+      <text class="lbl" x="140" y="168" text-anchor="middle">PORCH</text>
+      <text class="dimsub" x="140" y="182" text-anchor="middle">5¼ × 3"</text>
+      <circle cx="109" cy="186" r="4" fill="var(--gold)"/><circle cx="171" cy="186" r="4" fill="var(--gold)"/>
+      <!-- door -->
+      <rect x="128" y="146" width="24" height="8" fill="var(--accent)"/>
+      <!-- chimney -->
+      <rect x="110" y="55" width="30" height="30" fill="var(--ginger)" fill-opacity=".6"/>
+      <text class="dimsub" x="125" y="100" text-anchor="middle">chimney</text>
+      <!-- path -->
+      <path d="M140 196 C 140 250, 110 290, 120 360" stroke="var(--accent)" stroke-width="10" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <!-- fence -->
+      <line x1="30" y1="330" x2="95" y2="330" stroke="var(--accent)" stroke-width="4" stroke-dasharray="4 6"/>
+      <line x1="150" y1="330" x2="350" y2="330" stroke="var(--accent)" stroke-width="4" stroke-dasharray="4 6"/>
+      <!-- trees -->
+      <circle cx="225" cy="250" r="16" fill="var(--pine)" fill-opacity=".7"/><circle cx="275" cy="262" r="16" fill="var(--pine)" fill-opacity=".7"/><circle cx="325" cy="245" r="16" fill="var(--pine)" fill-opacity=".7"/>
+      <text class="dimsub" x="275" y="292" text-anchor="middle">sugar-cone trees</text>
+      <text class="dimsub" x="60" y="320" text-anchor="middle">fence</text>
+      <text class="dimsub" x="85" y="270">path</text>
+      <!-- dims -->
+      <text class="dim" x="190" y="24" text-anchor="middle">16½"</text>
+      <text class="dim" x="384" y="124">13½" deep</text>
+      <line x1="306" y1="30" x2="380" y2="30" stroke="var(--line)"/><line x1="306" y1="210" x2="380" y2="210" stroke="var(--line)"/>
+      <line x1="376" y1="30" x2="376" y2="210" stroke="var(--muted)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SHOPPING -->
+<section id="shop">
+  <div><span class="eyebrow">Saturday · first stop</span><h2>Shopping list</h2><p class="lede">Tap items off as they go in the cart. The list remembers on this device.</p></div>
+  <div class="cols">
+    <div class="box">
+      <h3>Dollar store</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="d1"><span>Hot glue gun + sticks</span></label></li>
+        <li><label><input type="checkbox" id="d2"><span>Piping bags (12+) and tips <em>(small round, star, leaf if they have it)</em></span></label></li>
+        <li><label><input type="checkbox" id="d3"><span>Decorating icing tubes <em>(red, green, for shutters and wreath)</em></span></label></li>
+        <li><label><input type="checkbox" id="d4"><span>Parchment paper</span></label></li>
+        <li><label><input type="checkbox" id="d5"><span>Foil or white wrapping paper <em>(board cover)</em></span></label></li>
+        <li><label><input type="checkbox" id="d6"><span>Battery LED tea lights (3)</span></label></li>
+        <li><label><input type="checkbox" id="d7"><span>Ruler + small sieve <em>(for snow)</em></span></label></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Grocery / Bulk Barn: baking</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="b1"><span>Flour, 20¼ cups (about 2.7 kg)</span></label></li>
+        <li><label><input type="checkbox" id="b2"><span>Shortening, 3⅓ cups <em>(1 block + ½ block butter)</em></span></label></li>
+        <li><label><input type="checkbox" id="b3"><span>Brown sugar, 3⅓ cups</span></label></li>
+        <li><label><input type="checkbox" id="b4"><span>Fancy molasses, 1 litre</span></label></li>
+        <li><label><input type="checkbox" id="b5"><span>Ground ginger + cinnamon</span></label></li>
+        <li><label><input type="checkbox" id="b6"><span>Icing sugar, 4 kg</span></label></li>
+        <li><label><input type="checkbox" id="b7"><span><b>Meringue powder</b>, about 1½ cups (24 Tbsp) <em>(Bulk Barn or Michaels; makes icing set rock hard)</em></span></label></li>
+        <li><label><input type="checkbox" id="b8"><span>Gel food colouring <em>(red, green, yellow)</em></span></label></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Bulk Barn: decorating</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="c1"><span><b>Jolly Ranchers</b>, about 80 <em>(red, gold, green, blue)</em></span></label></li>
+        <li><label><input type="checkbox" id="c2"><span>Shreddies or Mini-Wheats, 7 cups <em>(shingles)</em></span></label></li>
+        <li><label><input type="checkbox" id="c3"><span>Mini candy canes, about 30 <em>(fence)</em></span></label></li>
+        <li><label><input type="checkbox" id="c4"><span>Pretzel rods, 1 bag <em>(porch posts)</em></span></label></li>
+        <li><label><input type="checkbox" id="c5"><span>Sugar cones, 5 <em>(trees)</em></span></label></li>
+        <li><label><input type="checkbox" id="c6"><span>Gumdrops + Smarties <em>(path and roof lights)</em></span></label></li>
+        <li><label><input type="checkbox" id="c7"><span>Silver dragées, nonpareil sprinkles, a gold candy for the door handle</span></label></li>
+        <li><label><input type="checkbox" id="c8"><span>Whatever the kids pick</span></label></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>From home</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="h1"><span>3 sheets of thick cardboard, 26 × 26"</span></label></li>
+        <li><label><input type="checkbox" id="h2"><span>Thin cardboard <em>(templates)</em></span></label></li>
+        <li><label><input type="checkbox" id="h3"><span>Rolling pin, 5 baking sheets (13 × 18), sharp knife, pizza cutter</span></label></li>
+        <li><label><input type="checkbox" id="h4"><span>Stand or hand mixer</span></label></li>
+        <li><label><input type="checkbox" id="h5"><span>Zip bags, white glue, a few cans <em>(to prop walls)</em></span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="templates">
+  <div><span class="eyebrow">Drawn to scale</span><h2>The 16 pieces</h2><p class="lede">Draw these on thin cardboard with a ruler, using the measurements shown (the drawing is the shape, the numbers are the real size) and cut them out. Dashed shapes are holes for windows and the door. Brown pieces are the main house, green the wing, gold the porch.</p></div>
+  <div class="scroll templ">
+    <svg viewBox="0 0 700 560" aria-label="Template shapes with measurements, 1.5× size">
+      <!-- A gable ends x2: 6 wide, 5 wall, 8 peak -->
+      <g transform="translate(20,50)">
+        <text class="lbl" x="60" y="-16" text-anchor="middle">A · MAIN ENDS × 2</text>
+        <polygon class="piece" points="0,160 120,160 120,60 60,0 0,60"/>
+        <circle class="hole" cx="60" cy="38" r="12"/>
+        <rect class="hole" x="42" y="84" width="36" height="40"/>
+        <text class="dim" x="60" y="178" text-anchor="middle">9"</text>
+        <text class="dim" x="-4" y="114" text-anchor="end">7½"</text>
+        <text class="dimsub" x="60" y="194" text-anchor="middle">12" to peak</text>
+      </g>
+      <!-- B back 11x5 -->
+      <g transform="translate(180,50)">
+        <text class="lbl" x="110" y="-16" text-anchor="middle">B · MAIN BACK × 1</text>
+        <rect class="piece" width="220" height="100"/>
+        <rect class="hole" x="40" y="24" width="32" height="40"/><rect class="hole" x="148" y="24" width="32" height="40"/>
+        <text class="dim" x="110" y="118" text-anchor="middle">16½"</text><text class="dim" x="226" y="54">7½"</text>
+      </g>
+      <!-- C front 11x5 -->
+      <g transform="translate(180,210)">
+        <text class="lbl" x="110" y="-16" text-anchor="middle">C · MAIN FRONT × 1</text>
+        <rect class="piece" width="220" height="100"/>
+        <rect class="hole" x="10" y="23" width="27" height="40"/>
+        <path class="hole" d="M45 100 V62 a15 15 0 0 1 30 0 V100"/>
+        <rect class="hole" x="85" y="23" width="20" height="40"/>
+        <rect class="hole" x="140" y="20" width="60" height="60"/>
+        <text class="dim" x="110" y="118" text-anchor="middle">16½"</text><text class="dim" x="226" y="54">7½"</text>
+        <text class="dimsub" x="170" y="54" text-anchor="middle">light gap</text>
+        <text class="dimsub" x="60" y="134" text-anchor="middle">door 2¼" wide, 3⅜" from left</text>
+      </g>
+      <!-- F roof x2 12x5 -->
+      <g transform="translate(430,50)">
+        <text class="lbl" x="120" y="-16" text-anchor="middle">F · MAIN ROOF × 4</text>
+        <rect class="piece" width="120" height="100"/><rect class="piece" x="130" width="120" height="100"/>
+        <text class="dim" x="60" y="118" text-anchor="middle">9"</text><text class="dim" x="256" y="54">7½"</text>
+        <text class="dimsub" x="125" y="134" text-anchor="middle">2 panels per side, butted end to end</text>
+      </g>
+      <!-- D wing gable: 5 wide, 5 wall, 7.5 peak -->
+      <g transform="translate(20,330)">
+        <text class="lbl" x="50" y="-16" text-anchor="middle">D · WING FRONT × 1</text>
+        <polygon class="piece2" points="0,150 100,150 100,50 50,0 0,50"/>
+        <circle class="hole" cx="50" cy="28" r="10"/>
+        <rect class="hole" x="22" y="72" width="56" height="40"/>
+        <text class="dim" x="50" y="168" text-anchor="middle">7½"</text>
+        <text class="dim" x="-4" y="104" text-anchor="end">7½"</text>
+        <text class="dimsub" x="50" y="184" text-anchor="middle">11¼" to peak</text>
+      </g>
+      <!-- E wing sides x2: 3x5 -->
+      <g transform="translate(150,380)">
+        <text class="lbl" x="60" y="-16" text-anchor="middle">E · WING SIDES × 2</text>
+        <rect class="piece2" width="60" height="100"/><rect class="piece2" x="70" width="60" height="100"/>
+        <rect class="hole" x="16" y="26" width="28" height="36"/><rect class="hole" x="86" y="26" width="28" height="36"/>
+        <text class="dim" x="30" y="118" text-anchor="middle">4½"</text><text class="dim" x="136" y="54">7½"</text>
+      </g>
+      <!-- G wing roof x2 4x4 -->
+      <g transform="translate(320,380)">
+        <text class="lbl" x="85" y="-16" text-anchor="middle">G · WING ROOF × 2</text>
+        <rect class="piece2" width="80" height="80"/><rect class="piece2" x="90" width="80" height="80"/>
+        <text class="dim" x="40" y="98" text-anchor="middle">6"</text><text class="dim" x="176" y="44">6"</text>
+        <text class="dimsub" x="85" y="114" text-anchor="middle">trim the back edge to fit the valley</text>
+      </g>
+      <!-- H porch: floor 3.5x2, roof 2 panels 2.5x3 -->
+      <g transform="translate(520,350)">
+        <text class="lbl" x="75" y="-16" text-anchor="middle">H · PORCH × 3</text>
+        <rect class="porchc" width="70" height="40"/>
+        <text class="dimsub" x="35" y="56" text-anchor="middle">floor 5¼ × 3"</text>
+        <rect class="porchc" x="0" y="70" width="60" height="50"/><rect class="porchc" x="70" y="70" width="60" height="50"/>
+        <text class="dimsub" x="65" y="136" text-anchor="middle">roof 2 × (4½ × 3¾")</text>
+      </g>
+      <!-- I chimney x4 -->
+      <g transform="translate(520,510)">
+        <text class="lbl" x="70" y="-8" text-anchor="middle">I · CHIMNEY × 4</text>
+        <rect class="piece" y="0" width="30" height="40" transform="translate(0,4) scale(1,.9)"/>
+        <rect class="piece" x="36" width="30" height="40" transform="translate(0,4) scale(1,.9)"/>
+        <rect class="piece" x="72" width="30" height="40" transform="translate(0,4) scale(1,.9)"/>
+        <rect class="piece" x="108" width="30" height="40" transform="translate(0,4) scale(1,.9)"/>
+      </g>
+      <text class="dimsub" x="610" y="555" text-anchor="middle">each 2¼ × 3¾"</text>
+    </svg>
+  </div>
+  <p class="lede" style="font-size:.92rem">Also cut from scraps: one arched door (2¼ × 4") to glue on slightly open. The main ends sit inside the front and back walls, so the main house is 16½ × 9" on the board.</p>
+
+  <div class="scroll"><table class="mtab"><thead><tr><th>Piece</th><th>Outside size</th><th>Holes (measured on the outside face, from the left and from the bottom edge)</th></tr></thead><tbody><tr><td>A · Main ends ×2</td><td>9" wide · 7½" side walls · 12" to peak</td><td>Window: 2¾" wide × 3" tall, centred (left edge 3⅛" in), bottom 2¾" up.<br>Round attic: 1¾" circle, centred, middle 9¼" up.</td></tr><tr><td>B · Main back ×1</td><td>16½" × 7½"</td><td>2 windows, each 2½" wide × 3" tall, bottom 2¾" up. Left edges at 3" and 11" from the left.</td></tr><tr><td>C · Main front ×1</td><td>16½" × 7½"</td><td>Window 1: 2" × 3", left edge ¾" in, bottom 2¾" up.<br>Door: 2¼" wide × 4" tall with a round top, left edge 3⅜" in, on the bottom edge.<br>Window 2: 1½" × 3", left edge 6⅜" in, bottom 2¾" up.<br>Light gap (hidden inside the wing): 4½" × 4½", left edge 10½" in, bottom 1½" up.<br>The wing covers this wall from 9" to the right end.</td></tr><tr><td>D · Wing front ×1</td><td>7½" wide · 7½" side walls · 11¼" to peak</td><td>Window: 4" wide × 3" tall, centred (left edge 1¾" in), bottom 2¾" up.<br>Round attic: 1½" circle, centred, middle 9⅛" up.</td></tr><tr><td>E · Wing sides ×2</td><td>4½" × 7½"</td><td>Window: 2" wide × 3" tall, centred (left edge 1¼" in), bottom 2¾" up.</td></tr><tr><td>F · Main roof ×4</td><td>9" × 7½"</td><td>None. 2 panels per side, end to end: 18" long, ¾" overhang each end.</td></tr><tr><td>G · Wing roof ×2</td><td>6" × 6"</td><td>None. Trim the back edge to fit the valley.</td></tr><tr><td>H · Porch ×3</td><td>Floor 5¼" × 3" · roof 2 × (4½" × 3¾")</td><td>None. Floor sits centred under the door (1⅞" to 7⅛" from the left end of C).</td></tr><tr><td>I · Chimney ×4</td><td>2¼" × 3¾"</td><td>None.</td></tr><tr><td>Door ×1</td><td>2¼" × 4", round top</td><td>Cut from scraps, same shape as the door hole. Glue on slightly open.</td></tr></tbody></table></div>
+  <p class="lede" style="font-size:.92rem"><b>Rules that make it line up:</b> every window sill is 2¾" up and every window is 3" tall. All dough is ¼" thick. "Bottom" is the edge that sits on the board.</p>
+</section>
+
+<!-- SATURDAY -->
+<section id="saturday" class="day">
+  <div class="dayhead"><div><span class="eyebrow">Day 1</span><h2>Saturday: shop and bake</h2></div><span class="total">about 5 hours</span></div>
+
+  <div class="step"><div class="num">1</div><div class="step-body">
+    <div class="step-top"><h3>Shop</h3><span class="time">60 min</span></div>
+    <p>Dollar store first, then Bulk Barn or the grocery store. Let the kids choose the decorating candy.</p>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div class="step-body">
+    <div class="step-top"><h3>Make the templates</h3><span class="time">35 min</span><span class="who">kid job</span></div>
+    <p>Draw all 16 pieces on thin cardboard with a ruler, label each with its letter, and cut them out, holes included.</p>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div class="step-body">
+    <div class="step-top"><h3>Mix the dough: 3 batches</h3><span class="time">45 min</span></div>
+    <dl class="recipe">
+      <dt>6¾ cups</dt><dd>flour</dd>
+      <dt>1 cup + 2 Tbsp</dt><dd>shortening (use the butter in batch 3)</dd>
+      <dt>1 cup + 2 Tbsp</dt><dd>brown sugar</dd>
+      <dt>1 cup + 2 Tbsp</dt><dd>molasses</dd>
+      <dt>1 heaping Tbsp each</dt><dd>ginger + cinnamon</dd>
+      <dt>1 tsp + a pinch</dt><dd>salt</dd>
+      <dt>about ½ cup</dt><dd>water, added a spoonful at a time</dd>
+    </dl>
+    <ol>
+      <li><b>That's one batch. Make it 3 times</b> (one mixer load each). Beat the shortening and brown sugar, then the molasses.</li>
+      <li>Mix in the flour, spices and salt. Add water until it's a stiff ball, like play dough.</li>
+      <li>Split the 3 batches into 7 balls, one per sheet load (sheet list in step 4). Wrap the ones waiting.</li>
+    </ol>
+    <div class="tip">No baking soda and no eggs. The pieces stay flat and hard, so the walls line up.</div>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div class="step-body">
+    <div class="step-top"><h3>Roll and cut</h3><span class="time">75 min, while sheets bake</span><span class="who">kids cut</span></div>
+    <ol>
+      <li>Roll each ball <b>directly on parchment</b> to ¼" thick. Never move a cut piece; move the parchment.</li>
+      <li>Lay templates on, cut with a sharp knife (pizza cutter for straight edges), cut out the holes.</li>
+      <li>Peel away scraps. Use them for the door.</li>
+    </ol>
+    <p class="lede" style="font-size:.92rem"><b>Roll on a parchment sheet cut to fit the 13 × 18 pan.</b><br><b>Load 1:</b> A + D. <b>Load 2:</b> A + E + E. <b>Load 3:</b> B + 4 chimney (I) + door. <b>Load 4:</b> C + porch floor and roof (H). <b>Load 5:</b> F + F. <b>Load 6:</b> F + F. <b>Load 7:</b> G + G. You have 5 pans, so loads 6 and 7 go on cooled pans.</p>
+  </div></div>
+
+  <div class="step"><div class="num">5</div><div class="step-body">
+    <div class="step-top"><h3>Bake, then add the stained glass</h3><span class="time">about 2 hours, 7 loads</span></div>
+    <figure class="photo" id="bakedFig"><img src="img/baked.jpg" alt="Baked gingerbread panels on parchment with stained-glass candy windows and the cardboard templates" width="1384" height="928"><figcaption>What the baked pieces look like</figcaption></figure>
+    <ol>
+      <li>Oven at 350°F. Bake a sheet for 12 minutes. Sheets with no windows (loads 5, 6, 7) just bake 17–18 minutes straight through.</li>
+      <li>Meanwhile crush Jolly Ranchers in zip bags with the rolling pin, one bag per colour.</li>
+      <li>Pull the sheet, fill each window hole level with crushed candy. Mix 2 colours per window for a stained-glass look.</li>
+      <li>Bake 5–6 more minutes until the candy is melted smooth.</li>
+      <li><b>Right away</b>, lay the template back on and re-trim any edges that spread. Hot gingerbread cuts clean; cold gingerbread snaps.</li>
+      <li>Cool 10 minutes, slide the parchment onto the counter, and leave everything out overnight to harden.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><div class="num">6</div><div class="step-body">
+    <div class="step-top"><h3>Build the board</h3><span class="time">20 min, while things bake</span><span class="who">kid job</span></div>
+    <ol>
+      <li>Glue 3 cardboard squares (26 × 26") together with white glue, ridges crossing. Stack books on top.</li>
+      <li>Wrap it in foil or white paper.</li>
+      <li>Draw the footprint on it in pencil, using the bird's-eye view above: main house 1½" from the back edge, 5" from the left.</li>
+    </ol>
+  </div></div>
+</section>
+
+<!-- SUNDAY -->
+<section id="sunday" class="day">
+  <div class="dayhead"><div><span class="eyebrow">Day 2</span><h2>Sunday: build and decorate</h2></div><span class="total">about 5½ hours</span></div>
+
+  <div class="step"><div class="num">7</div><div class="step-body">
+    <div class="step-top"><h3>Make royal icing</h3><span class="time">15 min</span></div>
+    <dl class="recipe">
+      <dt>6 Tbsp</dt><dd>meringue powder</dd>
+      <dt>8 cups</dt><dd>icing sugar</dd>
+      <dt>10–12 Tbsp</dt><dd>warm water</dd>
+    </dl>
+    <p>Beat 7–10 minutes until glossy and it holds a stiff peak. Keep most of it white; tint small bowls red, green and yellow. Cover with a damp towel. That's a double batch; you'll make it about 4 times over the day (4 kg of sugar covers it).</p>
+  </div></div>
+
+  <div class="step"><div class="num">8</div><div class="step-body">
+    <div class="step-top"><h3>Decorate every wall while it lies flat</h3><span class="time">90 min</span><span class="who">everyone</span></div>
+    <figure class="photo" id="winFig2"><img src="img/windows.jpg" alt="Piped window frames, shutters and sills on stained-glass windows" width="928" height="928"><figcaption>The detail you're aiming for</figcaption></figure>
+    <ul>
+      <li>White frames, crossbars and a sill on every window. Press silver dragées into the sills.</li>
+      <li>Red and green shutters beside each window (piped outline, then filled in).</li>
+      <li>White ring around each round attic window.</li>
+      <li>On the door: an outline, a gold candy handle, and a green wreath with red dots.</li>
+      <li>Scalloped trim along the gable edges of pieces A and D.</li>
+    </ul>
+    <div class="tip">Flat piping is the single biggest trick to a fancy house. Dry 30 minutes before building; that's lunch.</div>
+  </div></div>
+
+  <div class="step"><div class="num">9</div><div class="step-body">
+    <div class="step-top"><h3>Put the house together</h3><span class="time">50 min</span><span class="who">adult on the glue gun</span></div>
+    <figure class="photo" id="asmFig"><img src="img/assembly.jpg" alt="The decorated walls standing glued on the board before the roof goes on" width="1384" height="928"><figcaption>Walls up, roof next</figcaption></figure>
+    <ol class="order">
+      <li>Glue the back wall (B) on the pencil line. Prop with cans.</li>
+      <li>Glue both main ends (A) inside the back wall's ends, then the front wall (C).</li>
+      <li>Glue the wing sides (E) to the front wall on either side of the light gap, then the wing front (D) across their ends.</li>
+      <li>Set 2 lit LED tea lights inside: one behind the light gap, one in the main house.</li>
+      <li>Main roof (F): 2 panels per side, butted end to end. Glue the back side first, then the front, meeting at the peak. Hold each a minute. Shingles hide the seams.</li>
+      <li>Wing roof (G): hold each panel in place, mark where it meets the main roof, trim the back edge with a serrated knife, then glue.</li>
+      <li>Porch: glue the floor (H) in front of the door, stand 2 pretzel rods on it, glue the two little roof panels on top, leaning against the wall.</li>
+      <li>Glue the 4 chimney pieces into a box and glue it onto the main roof at the back left.</li>
+      <li>Pipe white icing over every seam and fill the roof valley thickly to hide the joint.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><div class="num">10</div><div class="step-body">
+    <div class="step-top"><h3>Shingle the roofs</h3><span class="time">80 min</span></div>
+    <ol>
+      <li>Spread icing on one roof panel, a strip at a time.</li>
+      <li>Press shingles in rows from the bottom edge up, overlapping each row. Do the porch roof too.</li>
+      <li>Pipe a thick snow line along each peak.</li>
+      <li><b>Icicles:</b> along every roof edge, squeeze, pull straight down, let go. Mix long and short.</li>
+      <li>Just under the icicles, press a row of alternating Smarties for Christmas lights.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><div class="num">11</div><div class="step-body">
+    <div class="step-top"><h3>Build the yard</h3><span class="time">80 min</span><span class="who">kids lead</span></div>
+    <ul>
+      <li><b>Snow:</b> spread icing over the board around the house.</li>
+      <li><b>Path:</b> two lines of gumdrops curving from the porch to the front edge, sprinkles in between.</li>
+      <li><b>Fence:</b> mini candy canes in a line of icing along the front, leaving a gap for the path.</li>
+      <li><b>Trees:</b> sugar cones upside down in front of the wing, covered in green icing with the star tip, sprinkle ornaments and a candy on top.</li>
+    </ul>
+  </div></div>
+
+  <div class="step"><div class="num">12</div><div class="step-body">
+    <div class="step-top"><h3>Snowfall and lights out</h3><span class="time">10 min</span></div>
+    <figure class="photo"><img src="img/night.jpg" alt="The finished cottage at night with stained-glass windows glowing" width="1384" height="928"><figcaption>Lights out</figcaption></figure>
+    <p>Sift icing sugar over everything for fresh snow. Switch on the tea lights, turn off the room lights, take the photo.</p>
+  </div></div>
+</section>
+
+<!-- CHANGES -->
+<section id="changes">
+  <div><span class="eyebrow">Before you start</span><h2>Want to change anything?</h2><p class="lede">Tell me what to change and I'll redo the photos, templates and shopping list to match.</p></div>
+  <div class="changes">
+    <div class="change"><span class="tag plus">+ 1 hr</span><h3>Corner turret</h3><p>A round tower on the wing with a cone roof (sugar cone, upside down, shingled).</p></div>
+    <div class="change"><span class="tag plus">+ 30 min</span><h3>Wraparound porch</h3><p>Extend the porch along the whole front of the main house with more pretzel posts and a railing.</p></div>
+    <div class="change"><span class="tag">same time</span><h3>Different roof</h3><p>Overlapping chocolate wafers, sliced almonds, or rows of pastel candy melts.</p></div>
+    <div class="change"><span class="tag">same time</span><h3>Colour theme</h3><p>Classic red and green, icy blue and silver, or pastel candy.</p></div>
+    <div class="change"><span class="tag plus">+ 20 min</span><h3>Frozen pond</h3><p>Melted blue Jolly Ranchers poured on parchment, set in the yard.</p></div>
+    <div class="change"><span class="tag plus">+ 1½ hrs</span><h3>Second storey</h3><p>Taller main house with dormer windows on the roof.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>An adult handles the hot trays and the melted candy, which burns.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var img=document.getElementById('heroImg'),cap=document.getElementById('heroCap'),d=document.getElementById('btnDay'),n=document.getElementById('btnNight');
+  function set(night){img.src=night?'img/night.jpg':'img/hero.jpg';cap.textContent=night?'Lights out, tea light on':'The finished cottage';d.setAttribute('aria-pressed',!night);n.setAttribute('aria-pressed',night);}
+  d.addEventListener('click',function(){set(false)});n.addEventListener('click',function(){set(true)});
+  var boxes=document.querySelectorAll('.check input'),saved={};
+  try{saved=JSON.parse(localStorage.getItem('cottage-list-v2')||'{}');}catch(e){}
+  boxes.forEach(function(b){if(saved[b.id])b.checked=true;b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem('cottage-list-v2',JSON.stringify(saved));}catch(e){}});});
+})();
+</script>
+
+</body>
+</html>
